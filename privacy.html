@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<!--
+  Plus/Minus — privacy policy.
+
+  This file does NOT belong to the Expo app. It is a page on the standalone
+  site at auth.yourplusminus.com (deployed on Vercel), which already serves the
+  "your email is confirmed" root and /reset-password. Copy it into that project
+  as the `/privacy` route. No build step, no dependencies.
+
+  Why it exists: both stores need a privacy policy at a public web address, and
+  Google Play requires it on the listing itself. The in-app screen
+  (app/legal/privacy.tsx) is not reachable by a reviewer following a link from
+  the store listing, so this is the copy that address points at.
+
+  **KEEP THIS IN STEP WITH app/legal/privacy.tsx.** They are the same document
+  and the app is what either of them describes; a policy behind the build is a
+  rejection on both stores. The section headings below are in the same order as
+  that file's `sections` array, so the two can be read side by side.
+
+  PUBLISHER NAME: "Who we are" names both the trading name and the person,
+  because One Fourteen Apps is an individual rather than a company and a trading
+  name on its own doesn't identify a legal person as the data controller. The
+  footers carry the short name. Whichever name the store listings end up
+  displaying — Apple individual accounts commonly show the person's legal name
+  rather than a trade name — is covered, since both appear here. Google requires
+  the policy to name the entity behind the app, and a name that doesn't match the
+  listing is a review comment.
+
+  The <style> block is byte-identical in privacy.html, support.html and
+  delete-account.html. Change one, copy it to the other two — these are static
+  files with no shared stylesheet on purpose, so that each one is genuinely
+  drop-in and can never render unstyled because a CSS file was left behind.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Plus/Minus</title>
+<meta name="description" content="What Plus/Minus stores about you, who can see it, and how to delete it.">
+<style>
+  :root {
+    --ink: #1b2521;
+    --paper: #f6f4ef;
+    --moss: #2f6f4f;
+    --moss-deep: #234f39;
+    --line: #d8d3c6;
+    --muted: #566058;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--moss-deep);
+    text-decoration: none;
+    margin-bottom: 36px;
+  }
+
+  .brand .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .lede {
+    font-size: 17px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .updated {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 36px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 36px 0 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 6px;
+  }
+
+  p { margin: 0 0 14px; }
+
+  ul { margin: 0 0 14px; padding-left: 22px; }
+
+  li { margin-bottom: 8px; }
+
+  a { color: var(--moss-deep); }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .panel :last-child { margin-bottom: 0; }
+
+  .panel h3 { margin-top: 0; }
+
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 14px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--moss);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+
+  .btn:hover { background: var(--moss-deep); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--muted); }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceae4;
+      --paper: #14110f;
+      --moss: #4f9a73;
+      --moss-deep: #7cc39b;
+      --line: #332f2a;
+      --muted: #a8a299;
+    }
+    .panel { background: #1c1917; }
+    .btn { color: #0f1a14; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="/"><span class="dot">&plusmn;</span>Plus/Minus</a>
+<h1>Privacy Policy</h1>
+<p class="lede">Plus/Minus keeps as little as it can and shows you most of it on
+your own profile. This is what we store, who can see it, and how to get rid of it.</p>
+<p class="updated">Last updated 3 December 2026</p>
+
+<h2>Who we are</h2>
+<p>Plus/Minus is an app for running basketball leagues, keeping score and
+tracking stats, published by One Fourteen Apps, operated by Jeremiah Akers in the
+United States. We decide what the app collects and why, which makes us the data
+controller for everything described here.</p>
+<p>To ask what we hold about you, to correct it, or to have it deleted, email
+<a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a>. A
+parent or guardian can use the same address on behalf of a young person.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><strong>Account details:</strong> your name, handle, email address, date of
+birth, and anything you add yourself &mdash; profile photo, bio, position, home
+city, your height, and a jersey number.</li>
+<li><strong>A player card photo</strong>, if you add one. That is a separate,
+full-length photo of you, used only on your own player card.</li>
+<li><strong>Basketball data:</strong> check-ins, teams, games, scoring plays,
+plus/minus, shot locations you or the crowd tap in, matchup tracking,
+achievements, and the comments and wall posts you write.</li>
+<li><strong>Measurements a league host records for you</strong> at a combine
+&mdash; see below.</li>
+<li><strong>Attendance records:</strong> which sessions you said you were coming
+to, which ones you turned up to, and how that was confirmed &mdash; your own
+phone, a code shown at the door, a host marking you off, or being named in a
+game. Where a host or scorekeeper marked you, we keep that it was them.</li>
+<li><strong>Device location</strong>, only if you allow it. What it is used for
+and what is actually stored is its own section below.</li>
+<li><strong>A push notification token</strong> for each device you switch push
+on for, so we can send you alerts. Switching push off or signing out removes it.</li>
+<li><strong>Safety and league records:</strong> if you report something or block
+someone, we keep that report and that block, including any note you write. If a
+league owner removes you from their league, we keep that so the league can stay
+removed. Leagues keep a short log of changes their hosts and co-hosts make, so
+the people running a league can see who changed what.</li>
+<li><strong>Profile share links:</strong> if you share your profile with someone
+using a share link, we keep a record that you let that person see it, so it keeps
+working and so you can take it back.</li>
+<li><strong>Basic technical information</strong> needed to keep you signed in and
+to diagnose errors.</li>
+</ul>
+<p>We do not collect: phone numbers, postal addresses, contacts, calendars,
+browsing or search history, payment or financial information, or any of the
+special categories such as race, religion, politics, sexual orientation or health
+records. Face ID, where you use it, authenticates on your own device and returns
+only a yes or no &mdash; no biometric data ever reaches us.</p>
+
+<h2>Location</h2>
+<p>All of it is optional and permission-gated. Refuse, and the app still works
+&mdash; you lose distance sorting and you confirm you are at the court with the
+door code instead.</p>
+<h3>Sorting by distance</h3>
+<p>Your device location is used to order leagues and players by how far away they
+are, and to put your city on your profile. One coordinate is stored on your
+account, taken when you check in to a league, and overwritten the next time. We
+round it to about a mile before saving it, so what we keep is the part of town
+you checked in from rather than the spot you were standing on. We
+don&rsquo;t keep a trail of where you&rsquo;ve been and we never read your
+location in the background.</p>
+<h3>Confirming you are at the court</h3>
+<p>When you tap &ldquo;I&rsquo;m at the court&rdquo;, your phone sends a reading
+to our server, which answers only whether you are inside the league&rsquo;s
+radius. The reading itself is not stored &mdash; we keep the yes, the time, and
+that it came from GPS.</p>
+<h3>Asking whether you have left</h3>
+<p>If the app is open on a league page and a fresh reading puts you well away
+from the court, it asks whether you have gone home. That comparison happens on
+your own phone, nothing is sent anywhere, and nothing is stored unless you
+answer.</p>
+<h3>Putting a name to a place</h3>
+<p>To turn a coordinate into a city name, your phone asks a mapping service. On a
+phone that is Apple&rsquo;s or Google&rsquo;s own, built into the operating
+system. On the web it is OpenStreetMap&rsquo;s Nominatim service, or LocationIQ
+if we have a key set. We round the coordinate to about a hundred yards before
+asking, so what leaves the device is a neighborhood rather than an address, and
+only the name comes back.</p>
+<p>Players under 18 never have a location stored at all, are left out of the
+nearby-players list, and are never shown with a distance.</p>
+
+<h2>Height and measurements</h2>
+<p>Your height is optional, entered by you, and shown to anyone who can see your
+profile. It exists so captains have more than one number to balance teams with.
+Leave it blank and nothing changes.</p>
+<p>If your league runs a combine, the host records your results &mdash; things
+like vertical jump, standing reach, wingspan, sprint and agility times, and
+shooting drills. Those are entered by the host, not by you, which is what makes
+them worth anything; you can see them on your own profile and on your
+league&rsquo;s records board.</p>
+<p>We don&rsquo;t use any of it for advertising, we don&rsquo;t share it with
+anyone, and it isn&rsquo;t health or medical data as far as we&rsquo;re concerned
+&mdash; it&rsquo;s the back of a scouting card.</p>
+
+<h2>Your date of birth</h2>
+<p>We ask for it to keep under-13s off the app and to apply the right defaults to
+teenage accounts. It is stored on your account and used to work out your age
+band. Your full date of birth is never shown on your profile and never shown to
+other players.</p>
+<p>If you are 18 or over, two things derived from it can be shown, and both are
+switches in Edit profile. A rough age band &mdash; &ldquo;20s&rdquo;,
+&ldquo;30s&rdquo; and so on &mdash; which is off unless you switch it on. And
+your birthday, meaning the day only and never the year or your age, which appears
+as a card on the Home tab of people who share a league with you or who follow
+you. That one is on unless you switch it off.</p>
+<p>Neither is offered to accounts under 18, and the app enforces that on the
+server as well as on your phone.</p>
+<p>You cannot change your date of birth from inside the app once it is set
+&mdash; that&rsquo;s deliberate, because the protections attached to it would be
+meaningless otherwise. Email us if it&rsquo;s genuinely wrong.</p>
+
+<h2>Children and teenagers</h2>
+<p>Plus/Minus is not for children under 13, and we do not knowingly keep data
+about them. If we learn an account belongs to someone under 13 we delete the
+account and its data.</p>
+<p>Accounts for 13- to 17-year-olds start private, are excluded from the
+nearby-players directory and from distance badges, never have a location stored,
+keep language filtering switched on, and are not offered the age band or birthday
+switches.</p>
+<p>A parent or guardian can email
+<a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a> to see
+what we hold about their child, correct it, or have it deleted.</p>
+
+<h2>Players you manage</h2>
+<p>You can create a player record for someone who doesn&rsquo;t have an account
+&mdash; most often a parent keeping their child&rsquo;s stats. That record holds a
+name and the games they played, and nothing else. We deliberately don&rsquo;t ask
+for their date of birth.</p>
+<p>A managed record is private, is kept out of the nearby-players directory, and
+never has a location stored against it. Only you and the league-mates they play
+with can see it.</p>
+<p>When they&rsquo;re old enough to hold their own account, you can hand the
+record over: you generate a short code, they sign up and enter it, and the record
+and its stats move to them and leave your control. You can also delete it outright
+at any time.</p>
+
+<h2>Who can see what</h2>
+<p>Your league-mates see your roster entry, stats, player card, and anything you
+post in that league. A public profile is visible to anyone, including people who
+aren&rsquo;t signed in; a private profile is visible only to people who share a
+league with you.</p>
+<p>If your profile is private, you can hand out a share link that lets one person
+see it. That works one way &mdash; giving someone your link tells them nothing
+about whether they have given you theirs &mdash; and you can take it back at any
+time, which kills every link you have handed out.</p>
+<p>The community wall on the Home tab is public. Anything you post there can be
+read by anyone, signed in or not.</p>
+<p>Reports you file are visible to you and to us, and never to the person you
+reported. Blocking is mutual and silent &mdash; neither of you can see or contact
+the other, and we can&rsquo;t tell you who has blocked you.</p>
+<p>We don&rsquo;t sell your data, we don&rsquo;t use it to target advertising, and
+we don&rsquo;t run analytics or advertising trackers in the app.</p>
+
+<h2>Where it lives</h2>
+<p>Data is stored with Supabase, which hosts our database, authentication and file
+storage on our behalf. Access is restricted by database-level security rules tied
+to who you&rsquo;re signed in as.</p>
+<p>Push notifications are delivered through Expo&rsquo;s push service and on to
+Apple or Google, which is the only way an alert can reach a phone. They carry the
+message and your device token, nothing else.</p>
+<p>City names come from a mapping service, as described under Location &mdash;
+Apple or Google on a phone, OpenStreetMap or LocationIQ on the web.</p>
+<p>Some features work by broadcasting between your own devices &mdash; for
+example the second-screen scoreboard &mdash; and that traffic doesn&rsquo;t leave
+your browser.</p>
+<p>We use these companies to run the app on our behalf. We don&rsquo;t sell or
+hand your data to anyone else, and nobody uses it for their own advertising.</p>
+
+<h2>Deleting your data</h2>
+<p>Delete your account from Profile &rarr; Settings &rarr; More options. That
+removes your profile, personal details, photos and location. Game records you
+were part of may survive in anonymized form so other players&rsquo; league history
+stays correct.</p>
+<p>If you can&rsquo;t get into the app, email
+<a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a> from the
+address on the account and we&rsquo;ll delete it for you.</p>
+<p><a href="/delete-account">Full instructions for deleting your account</a>,
+including what is removed and what is kept.</p>
+<p>Guest profiles expire on their own 24 hours after they&rsquo;re created unless
+they&rsquo;re claimed.</p>
+
+<h2>Changes</h2>
+<p>If we start collecting something new, we&rsquo;ll update this page and say so
+in the app before it takes effect.</p>
+
+<footer>
+<p><strong>Plus/Minus</strong> is published by One Fourteen Apps. Questions about
+this page, your data, or anything else: <a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a>.</p>
+<p><a href="/privacy">Privacy&nbsp;policy</a> &middot; <a href="/delete-account">Delete&nbsp;your&nbsp;account</a> &middot; <a href="/support">Support</a></p>
+</footer>
+</div>
+</body>
+</html>

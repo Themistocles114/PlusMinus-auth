@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  Plus/Minus — account deletion request page.
+
+  This file does NOT belong to the Expo app. It is a page on the standalone
+  site at auth.yourplusminus.com (deployed on Vercel), which already serves the
+  "your email is confirmed" root and /reset-password. Copy it into that project
+  as the `/delete-account` route. No build step, no dependencies.
+
+  Why it exists: Google Play requires any app with account creation to publish a
+  web address where a user can request that their account and data be deleted,
+  reachable WITHOUT installing the app. In-app deletion already exists (Profile
+  -> Settings -> More options -> Delete account); this page is the public route
+  Play's "Data deletion" field points at, and the one a reviewer opens. Without
+  it the Play listing is blocked.
+
+  The two routes below have to stay true to the app: the in-app one runs the
+  `delete-account` Edge Function (see docs/DELETE_ACCOUNT_FUNCTION.md), and the
+  email one is us running the same thing by hand. What is deleted and what
+  survives is the same either way, and it must match app/legal/privacy.tsx.
+
+  PUBLISHER NAME: the footer says "published by One Fourteen Apps", the trading
+  name of an individual developer. It must match the developer name on your App
+  Store and Google Play listings exactly; see privacy.html's header note.
+
+  The <style> block is byte-identical in privacy.html, support.html and
+  delete-account.html. Change one, copy it to the other two — these are static
+  files with no shared stylesheet on purpose, so that each one is genuinely
+  drop-in and can never render unstyled because a CSS file was left behind.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete your account — Plus/Minus</title>
+<meta name="description" content="How to delete your Plus/Minus account and data, in the app or by email.">
+<style>
+  :root {
+    --ink: #1b2521;
+    --paper: #f6f4ef;
+    --moss: #2f6f4f;
+    --moss-deep: #234f39;
+    --line: #d8d3c6;
+    --muted: #566058;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--moss-deep);
+    text-decoration: none;
+    margin-bottom: 36px;
+  }
+
+  .brand .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .lede {
+    font-size: 17px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .updated {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 36px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 36px 0 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 6px;
+  }
+
+  p { margin: 0 0 14px; }
+
+  ul { margin: 0 0 14px; padding-left: 22px; }
+
+  li { margin-bottom: 8px; }
+
+  a { color: var(--moss-deep); }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .panel :last-child { margin-bottom: 0; }
+
+  .panel h3 { margin-top: 0; }
+
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 14px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--moss);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+
+  .btn:hover { background: var(--moss-deep); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--muted); }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceae4;
+      --paper: #14110f;
+      --moss: #4f9a73;
+      --moss-deep: #7cc39b;
+      --line: #332f2a;
+      --muted: #a8a299;
+    }
+    .panel { background: #1c1917; }
+    .btn { color: #0f1a14; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="/"><span class="dot">&plusmn;</span>Plus/Minus</a>
+<h1>Delete your Plus/Minus account</h1>
+<p class="lede">Two ways to do it. The first takes about ten seconds and
+doesn&rsquo;t involve us.</p>
+<p class="updated">Last updated 3 December 2026</p>
+
+<h2>In the app</h2>
+<ol class="steps">
+<li>Open Plus/Minus and go to the <strong>Profile</strong> tab.</li>
+<li>Tap the <strong>settings</strong> icon, then <strong>More options</strong>.</li>
+<li>Tap <strong>Delete account</strong> and confirm.</li>
+</ol>
+<p>Your account is gone as soon as you confirm. There is no waiting period and
+nothing to wait for by email.</p>
+
+<h2>By email, if you can&rsquo;t sign in</h2>
+<p>A lost password doesn&rsquo;t have to mean a lost account &mdash; try
+<a href="/reset-password">resetting your password</a> first, which gets you back
+to the route above. If that isn&rsquo;t an option, we&rsquo;ll do it for you.</p>
+<div class="panel">
+<h3>What to send</h3>
+<p>Email <a href="mailto:support@yourplusminus.com?subject=Delete%20my%20Plus%2FMinus%20account">support@yourplusminus.com</a>
+<strong>from the email address on the account</strong>, with
+&ldquo;Delete my account&rdquo; as the subject. Tell us the name or handle on the
+profile if you remember it.</p>
+<p>We send deletion requests from the account&rsquo;s own address through without
+further questions. If you have to write from a different address we will ask you
+something only the account holder would know, because otherwise this page would
+be a way to delete somebody else&rsquo;s account.</p>
+<p>We aim to deal with it within 7 days and will email you when it&rsquo;s done.</p>
+</div>
+<p><a class="btn" href="mailto:support@yourplusminus.com?subject=Delete%20my%20Plus%2FMinus%20account">Email a deletion request</a></p>
+
+<h2>What gets deleted</h2>
+<p>Everything that is about you rather than about a game:</p>
+<ul>
+<li>Your profile &mdash; name, handle, email address, date of birth, bio,
+position, home city, height and jersey number.</li>
+<li>Your profile photo and your player card photo.</li>
+<li>Your stored location.</li>
+<li>Your league memberships, check-in and attendance records, and any combine
+results recorded for you.</li>
+<li>Your comments, wall posts, likes and shot tags.</li>
+<li>Your follows, blocks, reports and push notification tokens.</li>
+<li>Any player records you manage for someone else, unless you have handed them
+over first &mdash; see below.</li>
+<li>Your sign-in credentials. The account cannot be recovered afterwards.</li>
+</ul>
+<p>If you host a league, the league and the games played in it are deleted with
+your account.</p>
+
+<h2>What stays, and why</h2>
+<p>Scores and game results that other players were part of may remain in those
+players&rsquo; own league history, with your name removed. A basketball game has
+ten people in it; deleting one person&rsquo;s account can&rsquo;t be allowed to
+change what the other nine scored.</p>
+<p>Anything you posted that a league host has already quoted or replied to may
+survive in that thread in the same anonymized form.</p>
+
+<h2>Before you go, two things worth knowing</h2>
+<div class="panel">
+<h3>Player records you manage</h3>
+<p>If you keep a record for someone else &mdash; a child, most often &mdash; it is
+deleted along with your account. If they are old enough to hold their own account,
+hand it over <em>first</em>: Profile &rarr; Settings &rarr; More options &rarr;
+Manage a player record, generate a code, and have them enter it when they sign up.
+The record and all of its stats move to them and leave your control.</p>
+</div>
+<div class="panel">
+<h3>Leaving a league isn&rsquo;t the same as deleting an account</h3>
+<p>If you only want out of one league, open that league and leave it. Your account,
+your stats and your other leagues are untouched.</p>
+</div>
+
+<h2>Guest profiles</h2>
+<p>If you checked in as a guest rather than creating an account, there is nothing
+to delete and nothing to do. A guest profile expires on its own 24 hours after it
+is created, unless you claim it into a real account inside that window.</p>
+
+<h2>Your other rights</h2>
+<p>You can also ask us what we hold about you, or ask us to correct it, at the
+same address. A parent or guardian can do any of this on behalf of a young person.
+See the <a href="/privacy">privacy policy</a> for what we store in the first
+place.</p>
+
+<footer>
+<p><strong>Plus/Minus</strong> is published by One Fourteen Apps. Questions about
+this page, your data, or anything else: <a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a>.</p>
+<p><a href="/privacy">Privacy&nbsp;policy</a> &middot; <a href="/delete-account">Delete&nbsp;your&nbsp;account</a> &middot; <a href="/support">Support</a></p>
+</footer>
+</div>
+</body>
+</html>

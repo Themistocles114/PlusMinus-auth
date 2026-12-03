@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+  Plus/Minus — support page.
+
+  This file does NOT belong to the Expo app. It is a page on the standalone
+  site at auth.yourplusminus.com (deployed on Vercel), which already serves the
+  "your email is confirmed" root and /reset-password. Copy it into that project
+  as the `/support` route. No build step, no dependencies.
+
+  Why it exists: Apple requires a support URL on every App Store listing, and
+  Google Play asks for support contact details. The in-app Contact support
+  screen (app/settings/support.tsx) can't serve either, because both are links a
+  reviewer or a prospective user follows from the listing, before install.
+
+  Keep the support address here the same as SUPPORT_EMAIL in
+  lib/mystats/support.ts. Two published addresses is how one of them ends up
+  unread, and this is the address a parent uses to ask for a child's data.
+
+  PUBLISHER NAME: the footer says "published by One Fourteen Apps", the trading
+  name of an individual developer. It must match the developer name on your App
+  Store and Google Play listings exactly; see privacy.html's header note.
+
+  The <style> block is byte-identical in privacy.html, support.html and
+  delete-account.html. Change one, copy it to the other two — these are static
+  files with no shared stylesheet on purpose, so that each one is genuinely
+  drop-in and can never render unstyled because a CSS file was left behind.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Plus/Minus</title>
+<meta name="description" content="Help with Plus/Minus: signing in, guest profiles, stats, reporting, privacy and account deletion.">
+<style>
+  :root {
+    --ink: #1b2521;
+    --paper: #f6f4ef;
+    --moss: #2f6f4f;
+    --moss-deep: #234f39;
+    --line: #d8d3c6;
+    --muted: #566058;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--moss-deep);
+    text-decoration: none;
+    margin-bottom: 36px;
+  }
+
+  .brand .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .lede {
+    font-size: 17px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .updated {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 36px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 36px 0 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 6px;
+  }
+
+  p { margin: 0 0 14px; }
+
+  ul { margin: 0 0 14px; padding-left: 22px; }
+
+  li { margin-bottom: 8px; }
+
+  a { color: var(--moss-deep); }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .panel :last-child { margin-bottom: 0; }
+
+  .panel h3 { margin-top: 0; }
+
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 14px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--moss);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+
+  .btn:hover { background: var(--moss-deep); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--muted); }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceae4;
+      --paper: #14110f;
+      --moss: #4f9a73;
+      --moss-deep: #7cc39b;
+      --line: #332f2a;
+      --muted: #a8a299;
+    }
+    .panel { background: #1c1917; }
+    .btn { color: #0f1a14; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="/"><span class="dot">&plusmn;</span>Plus/Minus</a>
+<h1>Plus/Minus support</h1>
+<p class="lede">A real person reads these. Email us and we&rsquo;ll get back to
+you.</p>
+<p class="updated">Last updated 3 December 2026</p>
+
+<div class="panel">
+<h3>Get in touch</h3>
+<p><a class="btn" href="mailto:support@yourplusminus.com?subject=Plus%2FMinus%20support">Email support@yourplusminus.com</a></p>
+<p style="margin-top:14px">It helps to include the name or handle on your
+account, which league you were in, and what you expected to happen. A screenshot
+is worth a paragraph.</p>
+<p>You can send the same message from inside the app: <strong>Profile &rarr;
+Settings &rarr; More options &rarr; Contact support</strong>, which fills in your
+account details for you.</p>
+</div>
+
+<h2>Things we can sort out quickly</h2>
+
+<h3>I can&rsquo;t sign in</h3>
+<p>Use <strong>Forgot password</strong> on the sign-in screen, which emails you a
+link to <a href="/reset-password">set a new password</a>. If the email
+doesn&rsquo;t arrive within a few minutes, check your spam folder before writing
+to us &mdash; and tell us which address you used when you do.</p>
+
+<h3>I signed up and never got the confirmation email</h3>
+<p>Check spam first. If a whole group signed up at the same time, from the same
+wifi, some of those emails can be held back briefly &mdash; wait a few minutes
+and try once more rather than repeatedly. Email us if it still hasn&rsquo;t
+arrived.</p>
+
+<h3>I played as a guest and want to keep my stats</h3>
+<p>A guest profile lasts 24 hours. Open the claim link your host sent you, create
+an account, and everything you did that day moves across. If the link has expired,
+email us with the league name and the date and we&rsquo;ll see what we can do.</p>
+
+<h3>My stats look wrong</h3>
+<p>Scores and attendance are corrected by your league host, not by us &mdash;
+they have an <strong>Edit scores &amp; attendance</strong> tool for exactly this,
+and it recalculates plus/minus for everyone in the game. Ask your host first. If
+something looks wrong across several leagues, that&rsquo;s one for us.</p>
+
+<h3>Shot charts and matchups don&rsquo;t match what I remember</h3>
+<p>Those are tapped in by whoever is watching, not by an official scorer. The app
+labels them as a crowd estimate for that reason. They are not a record anyone can
+correct afterwards.</p>
+
+<h2>Reporting someone, or something they posted</h2>
+<p>Every comment, post and profile in the app has a report control behind its
+<strong>&hellip;</strong> menu, and you can block any player from their profile.
+Blocking is mutual: neither of you can see or contact the other.</p>
+<p>Reporting in the app is better than emailing us, because it attaches the
+message or profile you are reporting. Email us as well if it&rsquo;s urgent, or if
+you believe someone is at risk.</p>
+<p>If you believe someone on the app is under 13, tell us and we will remove the
+account and its data.</p>
+
+<h2>Privacy, your data, and deleting your account</h2>
+<p>The <a href="/privacy">privacy policy</a> says what we store and who can see
+it. You can delete your account from inside the app in about ten seconds, or ask
+us to &mdash; <a href="/delete-account">both routes are here</a>.</p>
+<p>Parents and guardians can use the support address to see what we hold about a
+young person, correct it, or have it deleted.</p>
+
+<footer>
+<p><strong>Plus/Minus</strong> is published by One Fourteen Apps. Questions about
+this page, your data, or anything else: <a href="mailto:support@yourplusminus.com">support@yourplusminus.com</a>.</p>
+<p><a href="/privacy">Privacy&nbsp;policy</a> &middot; <a href="/delete-account">Delete&nbsp;your&nbsp;account</a> &middot; <a href="/support">Support</a></p>
+</footer>
+</div>
+</body>
+</html>
